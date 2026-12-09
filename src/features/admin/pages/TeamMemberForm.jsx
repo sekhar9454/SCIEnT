@@ -5,7 +5,6 @@ import { useAuth } from '../context/AuthContext';
 import { ArrowLeft, Save, Loader2, Upload, X, ImageIcon } from 'lucide-react';
 import { toast } from 'react-toastify';
 import MemberCard from '../../members/components/MemberCard';
-import HexagonColorPicker from '../../../components/HexagonColorPicker';
 import {
   ROLES_BY_SUBTEAM, ALL_ROLES, ALL_SUBTEAMS, DOMAINS, DEPARTMENTS,
   entryRole, departmentCode, teamYears, nextTeamYear, currentTeamYear,
@@ -294,15 +293,6 @@ const TeamMemberForm = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Form Controls */}
           <form onSubmit={handleSubmit} className="lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-xl p-6 md:p-8 space-y-6">
-
-            {/* Color Customization Section */}
-            <div className="p-4 bg-zinc-950/60 border border-zinc-800 rounded-xl flex flex-col items-center">
-              <HexagonColorPicker
-                label="Custom Card Accent Color"
-                value={formData.cardColor || '#facc15'}
-                onChange={(color) => setFormData((prev) => ({ ...prev, cardColor: color }))}
-              />
-            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
