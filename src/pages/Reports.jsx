@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowUpRight, FileText } from "lucide-react";
 import Footer from "../components/footer";
 import "./Reports.css";
@@ -6,8 +6,10 @@ import "./Reports.css";
 const REPORTS_BASE_URL =
   "https://firebasestorage.googleapis.com/v0/b/scient-website-f2fbe.firebasestorage.app/o/Annual%20Reports%2F";
 
+const API_BASE = process.env.NODE_ENV === "development" ? "http://localhost:5000" : "";
+
 // Years without a `url` render as "coming soon" cards
-const reports = [
+const defaultReports = [
   { year: "2025–26", url: `${REPORTS_BASE_URL}SCIEnT_Annual_Report%202025-26.pdf?alt=media&token=f55d4cf4-9fbd-4725-aa17-4e16640348a8` },
   { year: "2024–25", url: `${REPORTS_BASE_URL}Annual%20Day%20SCIEnT%2024-25.pdf?alt=media&token=739303b5-d2e2-4396-9d07-1ebe2a8bffd2` },
   { year: "2023–24", url: `${REPORTS_BASE_URL}2023-24%20-%20Annual%20Report.pdf?alt=media&token=af0904a6-b7e7-48cd-b523-09acd9e9dbcd` },
@@ -20,7 +22,25 @@ const reports = [
   { year: "2016–17" },
 ];
 
+// Reports added from the admin portal fill in or replace the years above
+const mergeReports = (added) => {
+  const byYear = new Map(defaultReports.map((r) => [r.year, r]));
+  added.forEach(({ year, url }) => byYear.set(year, { year, url }));
+  return [...byYear.values()].sort((a, b) => b.year.localeCompare(a.year));
+};
+
 const Reports = () => {
+  const [reports, setReports] = useState(defaultReports);
+
+  useEffect(() => {
+    fetch(`${API_BASE}/api/reports`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => {
+        if (body?.data?.length) setReports(mergeReports(body.data));
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <div className="reports-page">
       <main className="reports-content">

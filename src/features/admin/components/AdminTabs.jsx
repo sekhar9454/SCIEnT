@@ -7,6 +7,7 @@ const TABS = [
   { to: '/admin/team', label: 'Team Members' },
   { to: '/admin/projects', label: 'Projects & Clubs' },
   { to: '/admin/settings', label: 'Timeline Settings' },
+  { to: '/admin/reports', label: 'Annual Reports' },
   { to: '/admin/messages', label: 'Messages' },
 ];
 
