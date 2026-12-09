@@ -13,6 +13,7 @@ const NAV_ITEMS = [
     { label: 'Inventory', href: '/inventory' },
     { label: 'OpenHouse', href: '/openhouse' },
     { label: 'Projects', href: '/clubs' },
+    { label: 'Workshops', href: '/workshops' },
     {
         label: 'Initiatives',
         key: 'initiatives',

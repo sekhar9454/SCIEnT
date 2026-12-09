@@ -8,6 +8,7 @@ const Timeline = lazy(() => import("./pages/Timeline"));
 const TimelineYear = lazy(() => import("./pages/TimelineYear"));
 const Gallery = lazy(() => import("./pages/Gallery"));
 const Reports = lazy(() => import("./pages/Reports"));
+const Workshops = lazy(() => import("./pages/Workshops"));
 const ProjectSection = lazy(() => import("./pages/ProjectSection"));
 const Contact = lazy(() => import("./pages/Contacts"));
 const Team = lazy(() => import("./features/members/pages/Team"));
@@ -131,6 +132,7 @@ const App = () => {
         <Route path="/timeline/:year" element={<TimelineYear />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/reports" element={<Reports />} />
+        <Route path="/workshops" element={<Workshops />} />
         <Route path="/project" element={<ProjectSection />} />
         <Route path="/inventive" element={<Inventive />} />
         <Route path="/inventiveForm" element={<InventivePage/>} />
