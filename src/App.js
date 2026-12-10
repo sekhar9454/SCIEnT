@@ -3,6 +3,11 @@ import { Outlet, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import GlowCursor from "./components/GlowCursor";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { AuthProvider } from './features/admin/context/AuthContext';
+import ProtectedRoute from './features/admin/components/ProtectedRoute';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
 const Home = lazy(() => import("./pages/Home"));
 const Timeline = lazy(() => import("./pages/Timeline"));
 const TimelineYear = lazy(() => import("./pages/TimelineYear"));
@@ -53,9 +58,6 @@ const Contrive = lazy(() => import("./features/contrive/pages/Contrive"));
 const ContrivePage = lazy(() => import("./features/contrive/pages/ContrivePage"));
 const OpenhousePage = lazy(() => import("./features/openhouse/pages/openhousepage"));
 const FC_coming_soon = lazy(() => import("./features/faculty-connect/ComingSoon"));
-
-import { AuthProvider } from './features/admin/context/AuthContext';
-import ProtectedRoute from './features/admin/components/ProtectedRoute';
 const AdminLogin = lazy(() => import('./features/admin/pages/AdminLogin'));
 const ForgotPassword = lazy(() => import('./features/admin/pages/ForgotPassword'));
 const TeamDashboard = lazy(() => import('./features/admin/pages/TeamDashboard'));
@@ -66,8 +68,7 @@ const ProjectForm = lazy(() => import('./features/admin/pages/ProjectForm'));
 const SettingsDashboard = lazy(() => import('./features/admin/pages/SettingsDashboard'));
 const MessagesDashboard = lazy(() => import('./features/admin/pages/MessagesDashboard'));
 const ReportsDashboard = lazy(() => import('./features/admin/pages/ReportsDashboard'));
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+
 const prefersReducedMotion =
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
